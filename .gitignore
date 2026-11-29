@@ -1,0 +1,8 @@
+.cache/
+target/
+node_modules/
+app/dist/
+dist-portable/
+*.log
+data/
+app/src-tauri/gen/
