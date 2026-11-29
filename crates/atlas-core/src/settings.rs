@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! User preferences and the location of the app's own data.
 
 use crate::scan::Performance;
@@ -92,6 +94,9 @@ impl Default for Settings {
     }
 }
 
+/// Must match `identifier` in the app's `tauri.conf.json`.
+pub const APP_ID: &str = "app.krnell.atlas";
+
 #[derive(Debug, Clone)]
 pub struct AppPaths {
     pub root: PathBuf,
@@ -129,7 +134,10 @@ impl AppPaths {
         }
         let base = crate::util::env_dir("LOCALAPPDATA")
             .ok_or_else(|| std::io::Error::other("LOCALAPPDATA is not set"))?;
-        AppPaths::at(base.join("ATLAS"))
+        // Named after the app's identifier, apart from the folder the
+        // installer puts the program in. The uninstaller's "delete the
+        // application data" choice removes exactly this folder.
+        AppPaths::at(base.join(APP_ID))
     }
 
     fn create(&self) -> std::io::Result<()> {

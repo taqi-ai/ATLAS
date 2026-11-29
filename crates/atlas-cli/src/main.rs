@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Command line over the engine. Also the optional connector interface.
 
 use anyhow::{bail, Context, Result};
@@ -7,6 +9,7 @@ use atlas_core::{cleanup, connectors, db, dupes, events, insights, journal, ops,
 use std::path::Path;
 
 const HELP: &str = "atlas-cli <command>
+ATLAS by KRNELL. Free software under GPL-3.0; see NOTICE.md.
 
 Read only
   drives                                  list drives

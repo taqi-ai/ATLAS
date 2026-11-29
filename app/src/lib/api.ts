@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import type * as T from "./types";
@@ -9,7 +11,7 @@ export const api = {
   cancel: (taskId: number) => invoke("cancel", { taskId }),
   reveal: (path: string) => invoke("reveal", { path }),
   openFile: (path: string) => invoke("open_file", { path }),
-  openWindows: (target: "recycleBin" | "storageSettings" | "apps") =>
+  openWindows: (target: "recycleBin" | "storageSettings" | "apps" | "source" | "notices") =>
     invoke("open_windows", { target }),
 
   scan: (taskId: number, root: string) => invoke<T.Summary>("scan", { taskId, root }),

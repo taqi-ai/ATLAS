@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md. -->
 <script lang="ts">
   import { api, pickFile, pickFolder, pickSave } from "../lib/api";
   import AiSettings from "../lib/AiSettings.svelte";
@@ -16,6 +18,22 @@
     ["error-reports", "Old error reports"],
     ["shader-cache", "Graphics shader cache"],
     ["browser-cache", "Web browser caches"],
+  ];
+
+  // The main projects; CREDITS.md and THIRD_PARTY_NOTICES.md list the rest.
+  const credits: [string, string, string][] = [
+    ["Rust", "engine", "MIT or Apache-2.0"],
+    ["Tauri", "app window and installer packaging", "MIT or Apache-2.0"],
+    ["Svelte", "interface", "MIT"],
+    ["d3-hierarchy", "storage map layout", "ISC"],
+    ["Lucide", "icons", "ISC"],
+    ["SQLite and rusqlite", "journal and media index", "public domain and MIT"],
+    ["windows-rs", "Windows features", "MIT or Apache-2.0"],
+    ["BLAKE3", "file verification", "CC0 or Apache-2.0"],
+    ["kamadak-exif and image", "photos", "BSD-2-Clause, MIT or Apache-2.0"],
+    ["llama.cpp", "optional local AI, downloaded on request", "MIT"],
+    ["Qwen and SmolVLM", "optional models, downloaded on request", "Apache-2.0"],
+    ["NSIS", "installer", "zlib/libpng"],
   ];
 
   type ListKey = "protected" | "unlocked" | "excludedFolders";
@@ -179,16 +197,31 @@
 
     <section class="panel stack">
       <h2>About</h2>
-      <div><Brand art="atlas-banner" height={190} /></div>
-      <div class="row">
-        <span>ATLAS {app.boot!.version}, made by</span>
+      <div><Brand art="atlas-banner" height={110} /></div>
+      <div class="maker">
+        <div>
+          <p class="title">ATLAS {app.boot!.version}</p>
+          <p class="small quiet">Developed by Taqi</p>
+        </div>
         <Brand art="krnell-lockup" height={30} />
       </div>
+      <div class="row">
+        <button onclick={() => attempt(() => api.openWindows("source"))}>Source code and updates</button>
+        <button onclick={() => attempt(() => api.openWindows("notices"))}>Show licence files</button>
+      </div>
       {#if app.boot!.portable}<p>Running as a portable app.</p>{/if}
-      <p class="small">Copyright 2026 KRNELL. Free software under the GNU General Public License, version 3, with no warranty. The ATLAS and KRNELL names and logos are not covered by that licence.</p>
-      <p class="small wrap">Source code: github.com/taqi-ai/ATLAS</p>
+      <p class="small">Copyright 2026 KRNELL. ATLAS is free software with no warranty. You may share and change it under the GNU General Public License, version 3, keeping the credit described in NOTICE.md. The LICENSE and NOTICE.md files beside the program hold the full text.</p>
+      <details>
+        <summary>Built with open source</summary>
+        <ul class="small credits">
+          {#each credits as [name, use, licence]}
+            <li><strong>{name}</strong> <span class="quiet">{use} ({licence})</span></li>
+          {/each}
+        </ul>
+        <p class="small quiet">The interface is drawn by Microsoft Edge WebView2. Full licence texts are in THIRD_PARTY_NOTICES.md beside the program.</p>
+      </details>
       <p class="small wrap">Data folder: {app.boot!.dataFolder}</p>
-      <p class="small quiet">No account, no telemetry. The app uses the network only when you download a model or its runtime. Third-party licences are listed in THIRD_PARTY_NOTICES.md beside the program.</p>
+      <p class="small quiet">No account, no telemetry. The app uses the network only when you download a model or its runtime.</p>
     </section>
   </div>
 </div>
@@ -196,5 +229,26 @@
 <style>
   .inner > section {
     max-width: 820px;
+  }
+  .maker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .maker p {
+    margin: 0;
+  }
+  .title {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  summary {
+    cursor: pointer;
+  }
+  .credits {
+    padding-left: 18px;
+    line-height: 1.7;
   }
 </style>

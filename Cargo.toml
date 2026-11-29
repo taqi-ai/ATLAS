@@ -6,7 +6,7 @@ resolver = "2"
 version = "0.1.0"
 edition = "2021"
 publish = false
-authors = ["KRNELL"]
+authors = ["Taqi (KRNELL)"]
 license = "GPL-3.0-only"
 repository = "https://github.com/taqi-ai/ATLAS"
 

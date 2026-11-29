@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Commands that preview, change, undo and browse. File changes go through the
 //! engine's journalled operations only.
 
@@ -149,13 +151,25 @@ pub fn open_file(path: String) -> Result<(), String> {
 
 #[tauri::command]
 pub fn open_windows(target: String) -> Result<(), String> {
+    // A fixed list: nothing from the interface is passed to Explorer.
     let argument = match target.as_str() {
-        "recycleBin" => "shell:RecycleBinFolder",
-        "storageSettings" => "ms-settings:storagesense",
-        "apps" => "ms-settings:appsfeatures",
+        "recycleBin" => "shell:RecycleBinFolder".to_string(),
+        "storageSettings" => "ms-settings:storagesense".to_string(),
+        "apps" => "ms-settings:appsfeatures".to_string(),
+        "source" => env!("CARGO_PKG_REPOSITORY").to_string(),
+        "notices" => notices().map_err(|e| e.to_string())?,
         _ => return Err("Unknown Windows page".into()),
     };
-    explorer(argument.into()).map_err(|e| e.to_string())
+    explorer(argument).map_err(|e| e.to_string())
+}
+
+/// Select the credit terms among the licence files beside the program.
+fn notices() -> Result<String> {
+    let file = std::env::current_exe()?.with_file_name("NOTICE.md");
+    if !file.is_file() {
+        bail!("The licence files are in the project's source code");
+    }
+    Ok(format!("/select,\"{}\"", file.display()))
 }
 
 #[tauri::command]
