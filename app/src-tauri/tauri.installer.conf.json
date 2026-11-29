@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "useLocalToolsDir": true,
+    "licenseFile": "../../target/installer/licence.txt",
+    "resources": {
+      "../../target/installer/files/atlas-cli.exe": "atlas-cli.exe",
+      "../../target/installer/files/LICENSE": "LICENSE",
+      "../../target/installer/files/NOTICE.md": "NOTICE.md",
+      "../../target/installer/files/CREDITS.md": "CREDITS.md",
+      "../../target/installer/files/THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../../target/installer/files/CONNECTORS.md": "CONNECTORS.md"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English"],
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "headerImage": "installer/header.bmp",
+        "sidebarImage": "installer/sidebar.bmp",
+        "installerHooks": "installer/hooks.nsh"
+      }
+    }
+  }
+}

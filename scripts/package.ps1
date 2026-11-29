@@ -1,5 +1,8 @@
-# Build the portable zip.
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
+# Build the Windows installer and the portable zip into releases\v<version>.
 #   . .\env.ps1; .\scripts\package.ps1
+# The first run downloads NSIS, the installer builder, into target\.tauri.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 if (-not $env:CARGO_TARGET_DIR) { throw 'Run . .\env.ps1 first' }
@@ -14,15 +17,32 @@ function Invoke-Step($name, [scriptblock]$step) {
 
 Push-Location $root
 try {
+    $version = (Get-Content -Raw app\src-tauri\tauri.conf.json | ConvertFrom-Json).version
+    $release = Join-Path $env:CARGO_TARGET_DIR 'release'
+    $documents = 'LICENSE', 'NOTICE.md', 'CREDITS.md', 'THIRD_PARTY_NOTICES.md', 'docs\CONNECTORS.md'
+
     Invoke-Step 'Licences' { node scripts/licenses.mjs }
     Invoke-Step 'Command line tool' { cargo build --release --locked -p atlas-cli }
-    Push-Location app
-    try { Invoke-Step 'App' { npx tauri build --no-bundle } } finally { Pop-Location }
 
-    $version = (Get-Content -Raw app\src-tauri\tauri.conf.json | ConvertFrom-Json).version
-    $name = "ATLAS-$version-portable-x64"
-    $out = Join-Path $root 'dist-portable'
-    $folder = Join-Path $out $name
+    # What the installer places beside the program, and the text it shows.
+    $stage = Join-Path $env:CARGO_TARGET_DIR 'installer'
+    if (Test-Path -LiteralPath $stage) { Remove-Item -Recurse -Force -LiteralPath $stage }
+    New-Item -ItemType Directory -Force (Join-Path $stage 'files') | Out-Null
+    Copy-Item (@(Join-Path $release 'atlas-cli.exe') + $documents) (Join-Path $stage 'files')
+    $notice = (Get-Content -LiteralPath NOTICE.md) -replace '^#+ ', '' -replace '^> ', '    ' -replace '`', ''
+    $licence = @($notice) + @('', ('-' * 60), '') + @(Get-Content -LiteralPath LICENSE)
+    Set-Content -LiteralPath (Join-Path $stage 'licence.txt') -Encoding ascii -Value $licence
+
+    $bundles = Join-Path $release 'bundle\nsis'
+    if (Test-Path -LiteralPath $bundles) { Remove-Item -Recurse -Force -LiteralPath $bundles }
+    Push-Location app
+    try { Invoke-Step 'App and installer' { npx tauri build --config src-tauri/tauri.installer.conf.json } }
+    finally { Pop-Location }
+    $setup = Join-Path $bundles "ATLAS_${version}_x64-setup.exe"
+    if (-not (Test-Path -LiteralPath $setup)) { throw "The installer was not made: $setup" }
+
+    $out = Join-Path $root "releases\v$version"
+    $folder = Join-Path $out "ATLAS-$version-portable-x64"
     # Only the folder this script makes is replaced. A data folder someone
     # created by running the app from there is never deleted.
     if (Test-Path -LiteralPath (Join-Path $folder 'data')) {
@@ -30,20 +50,26 @@ try {
     }
     if (Test-Path -LiteralPath $folder) { Remove-Item -Recurse -Force -LiteralPath $folder }
     New-Item -ItemType Directory -Force $folder | Out-Null
-    $release = Join-Path $env:CARGO_TARGET_DIR 'release'
     Copy-Item (Join-Path $release 'ATLAS.exe'), (Join-Path $release 'atlas-cli.exe') $folder
-    Copy-Item LICENSE, README.md, THIRD_PARTY_NOTICES.md, docs\CONNECTORS.md $folder
+    Copy-Item (@('README.md') + $documents) $folder
     # The pictures the README shows.
     New-Item -ItemType Directory -Force (Join-Path $folder 'brand\atlas') | Out-Null
     Copy-Item brand\atlas\atlas-banner.png (Join-Path $folder 'brand\atlas')
     Copy-Item brand\README.md, brand\krnell-lockup-white.svg, brand\krnell-lockup-black.svg (Join-Path $folder 'brand')
-    Set-Content -LiteralPath (Join-Path $folder 'portable.txt') -Encoding ascii -Value 'Keeps data in a "data" folder beside the program. Delete this file to use %LOCALAPPDATA%\ATLAS instead.'
+    Set-Content -LiteralPath (Join-Path $folder 'portable.txt') -Encoding ascii -Value 'Keeps data in a "data" folder beside the program. Delete this file to use %LOCALAPPDATA%\app.krnell.atlas instead.'
 
-    $zip = Join-Path $out "$name.zip"
+    # Names without a version, so a link to the latest release stays the same.
+    $zip = Join-Path $out 'ATLAS-Portable-x64.zip'
     Compress-Archive -Path $folder -DestinationPath $zip -Force
-    $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower()
-    Set-Content -LiteralPath "$zip.sha256" -Encoding ascii -Value "$hash  $name.zip"
-    '{0}  ({1:N1} MB)' -f $zip, ((Get-Item -LiteralPath $zip).Length / 1MB)
-    "SHA-256 $hash"
+    $installer = Join-Path $out 'ATLAS-Setup-x64.exe'
+    Copy-Item -LiteralPath $setup $installer -Force
+
+    $sums = foreach ($file in $installer, $zip) {
+        $item = Get-Item -LiteralPath $file
+        Write-Host ('{0}  ({1:N1} MB)' -f $file, ($item.Length / 1MB))
+        '{0}  {1}' -f (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLower(), $item.Name
+    }
+    Set-Content -LiteralPath (Join-Path $out 'SHA256SUMS.txt') -Encoding ascii -Value $sums
+    $sums
 }
 finally { Pop-Location }

@@ -2,7 +2,7 @@
 target/
 node_modules/
 app/dist/
-dist-portable/
+releases/
 *.log
 data/
 app/src-tauri/gen/

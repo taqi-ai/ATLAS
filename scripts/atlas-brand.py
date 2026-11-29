@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 """Draw the ATLAS brand files.
 
     python scripts/atlas-brand.py
@@ -7,12 +9,15 @@ coordinates of a 2000 by 667 rendering of it. Writes brand/atlas/ and
 app/icon.svg. Needs Pillow.
 """
 
+import os
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "brand" / "atlas"
+SETUP = ROOT / "app" / "src-tauri" / "installer"
+FONTS = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "Fonts"
 WHITE, BLACK = "#ffffff", "#000000"
 
 # A path is a start point followed by lines (x, y) and curves (c1, c2, end).
@@ -145,7 +150,41 @@ def main():
     (OUT / "atlas-icon.svg").write_text(text, encoding="utf-8")
     (ROOT / "app" / "icon.svg").write_text(text, encoding="utf-8")
     render(icon, canvas, canvas, WHITE, canvas, BLACK, 190).save(OUT / "atlas-icon.png")
-    print(f"Written to {OUT}")
+    installer_art(pieces)
+    print(f"Written to {OUT} and {SETUP}")
+
+
+def installer_art(pieces):
+    """The two pictures the Windows setup shows. NSIS wants bitmaps of 164 by
+    314 (welcome and finish pages) and 150 by 57 (page header). They are drawn
+    at twice that size so they stay sharp on scaled displays."""
+    SETUP.mkdir(parents=True, exist_ok=True)
+    k = 2
+
+    def paste(canvas, art, centre_x, top):
+        canvas.alpha_composite(art, (round(centre_x - art.width / 2), round(top)))
+
+    def piece(name, colour, pixels_wide):
+        paths, width, height, _ = pieces[name]
+        return render(paths, width, height, colour, pixels_wide)
+
+    side = Image.new("RGBA", (164 * k, 314 * k), BLACK)
+    centre = side.width / 2
+    paste(side, piece("mark", WHITE, 42 * k), centre, 96 * k)
+    paste(side, piece("wordmark", WHITE, 84 * k), centre, 150 * k)
+    krnell = Image.open(ROOT / "brand" / "krnell-lockup-white.png").convert("RGBA")
+    krnell = krnell.resize((84 * k, round(84 * k * krnell.height / krnell.width)), Image.LANCZOS)
+    paste(side, krnell, centre, 267 * k - krnell.height / 2)
+    # The developer's credit: readable, and quieter than both brands.
+    font = ImageFont.truetype(str(FONTS / "segoeui.ttf"), 9 * k)
+    ImageDraw.Draw(side).text((centre, 290 * k), "developed by Taqi", font=font, fill="#8c8c8c", anchor="ma")
+    side.convert("RGB").save(SETUP / "sidebar.bmp")
+
+    # The mark in its black square, on the white header bar.
+    header = Image.new("RGBA", (150 * k, 57 * k), WHITE)
+    icon = Image.open(OUT / "atlas-icon.png").convert("RGBA").resize((43 * k, 43 * k), Image.LANCZOS)
+    header.alpha_composite(icon, (150 * k - icon.width - 8 * k, 7 * k))
+    header.convert("RGB").save(SETUP / "header.bmp")
 
 
 if __name__ == "__main__":
