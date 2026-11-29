@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 # Clicks through the real application on generated files and checks the results.
 #   . .\env.ps1; .\scripts\ui-test.ps1 [-App <path to ATLAS.exe>] [-Watch]
 # -Watch also waits for automatic tidying, which takes about four minutes.

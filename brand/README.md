@@ -34,4 +34,4 @@ The mark is drawn from its geometry, with every slope at 45 degrees. The wordmar
 
 ## Rights
 
-The code is licensed under GPL-3.0. As an additional term under section 7(e) of that licence, no right is granted to use the KRNELL and ATLAS names, logos or the files in this folder as trademarks. A changed version of the program must use its own name and logo. All rights in them are reserved.
+The code is licensed under GPL-3.0. No trademark rights in the KRNELL and ATLAS names and logos are granted, and a changed version of the program must use its own name and logo. You may pass these files on unchanged with unchanged copies of ATLAS. The exact terms are in [NOTICE.md](../NOTICE.md).

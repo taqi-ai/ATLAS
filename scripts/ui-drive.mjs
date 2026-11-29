@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 // Drives the real application through WebView2's debugging port, for testing.
 //   Start the app with WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9333
 //   node scripts/ui-drive.mjs <steps.json> <screenshot-folder>

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Resumable, verified downloads of catalogue files. The only network code in
 //! the engine, and it runs only when the user asks.
 

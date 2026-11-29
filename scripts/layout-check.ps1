@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 # Resizes the real window and checks that the interface fills it and that
 # nothing is cut off at any size. Nothing is emulated.
 #   . .\env.ps1; .\scripts\layout-check.ps1 [-App <path to ATLAS.exe>] [-KeepShots]

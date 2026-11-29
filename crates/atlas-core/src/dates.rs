@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Working out when a photo or video was captured, and how sure we are.
 //!
 //! Times are "wall clock" seconds: the local date and time at the place of

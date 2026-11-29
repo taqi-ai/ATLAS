@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Removing files, only through rules written here. Separate from organising.
 //! No other module and no AI model can add a rule or widen one.
 

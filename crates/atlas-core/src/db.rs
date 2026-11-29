@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! SQLite storage for the journal, media index, hashes, history and events.
 
 use anyhow::{bail, Context};

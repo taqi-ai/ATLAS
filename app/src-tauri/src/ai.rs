@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Commands for the optional on-device model.
 
 use crate::state::{blocking, lock, share, task, App, Inner, Reporter};

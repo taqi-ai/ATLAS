@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 import { listen } from "@tauri-apps/api/event";
 import { api } from "./api";
 import { plural, size } from "./format";

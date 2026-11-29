@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Thin, safe wrappers over the Win32 file APIs the engine needs.
 
 use crate::util::{filetime_to_unix, wide, wide_path};

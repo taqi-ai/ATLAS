@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Previews read straight through Windows' own decoders, for files the Shell
 //! returns nothing for. This happens in cloud-synced folders, where the Shell
 //! asks the cloud provider, which may have no preview of a file on this PC.

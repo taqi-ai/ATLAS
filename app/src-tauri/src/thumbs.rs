@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Serves preview pictures to the interface as `thumb://` requests, using a few
 //! worker threads so a large grid cannot swamp a small computer.
 

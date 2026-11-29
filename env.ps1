@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 # Dot-source before building. Keeps package caches, temp files and build output on D:.
 #   . .\env.ps1
 # The installed Rust toolchain on C: is only read, never written to.

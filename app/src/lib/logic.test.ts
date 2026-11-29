@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 import { describe, expect, it } from "vitest";
 import { duration, folderOf, joinPath, size, within } from "./format";
 import { hit, rectangles, rings } from "./mapLayout";

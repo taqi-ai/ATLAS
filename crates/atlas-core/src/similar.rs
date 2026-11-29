@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Pictures that look alike. Looking alike is never treated as being identical,
 //! and nothing here removes anything.
 

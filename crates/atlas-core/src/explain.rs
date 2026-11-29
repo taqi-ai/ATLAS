@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Plain-language answers to "what is this?". Rules, not a model. Every answer
 //! says what was observed, what is inferred and how sure it is.
 

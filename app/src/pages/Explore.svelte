@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md. -->
 <script lang="ts">
   import { ChevronRight, Folder, FolderOpen, RefreshCw, Search } from "@lucide/svelte";
   import { api, pickFolder } from "../lib/api";

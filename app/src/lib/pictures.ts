@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 // Preview pictures for drawing on a canvas. Loaded only for the boxes chosen to
 // show them, and kept so redrawing costs nothing.
 

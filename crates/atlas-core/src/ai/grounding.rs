@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Corrects a model's reading using the person's own sentences. A small model
 //! often gives one event the parts or dates of another, so which month and which
 //! parts belong to which event is read from the text itself where it is plain.

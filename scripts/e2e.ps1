@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 # End-to-end check of the two-wedding scenario, organise, undo and duplicates
 # against synthetic files only.
 #   . .\env.ps1; .\scripts\e2e.ps1

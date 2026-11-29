@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 //! Turns a person's description into event definitions, then checks every name
 //! and date against what the person actually wrote. A model cannot add an event
 //! the user did not mention.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 // Checks every dependency's licence against an allow list and writes
 // THIRD_PARTY_NOTICES.md. Run from the project root after `. .\env.ps1`:
 //   node scripts/licenses.mjs            check and write

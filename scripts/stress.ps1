@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright 2026 Taqi (KRNELL). Additional terms under GPL section 7: see NOTICE.md.
 # Hard cases on a pretend drive: an ordinary folder laid out like a messy disk.
 # Everything it creates is deleted at the end, pass or fail.
 #   . .\env.ps1; .\scripts\stress.ps1 [-ManyFiles 60000] [-Keep]
