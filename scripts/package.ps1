@@ -15,6 +15,19 @@ function Invoke-Step($name, [scriptblock]$step) {
     if ($LASTEXITCODE -ne 0) { throw "$name failed" }
 }
 
+# Keep this PC's folder names, including the Windows user name, out of the
+# programs. This variable replaces the flags in .cargo\config.toml, so the
+# static C runtime is repeated. Where two prefixes match, the later one wins.
+$sysroot = (rustc --print sysroot).Trim()
+$flags = @(
+    '-C', 'target-feature=+crt-static'
+    "--remap-path-prefix=$env:USERPROFILE=user"
+    "--remap-path-prefix=$sysroot\lib\rustlib\src\rust=rust"
+    "--remap-path-prefix=$root=atlas"
+)
+$flagsBefore = $env:CARGO_ENCODED_RUSTFLAGS
+$env:CARGO_ENCODED_RUSTFLAGS = $flags -join [char]0x1f
+
 Push-Location $root
 try {
     $version = (Get-Content -Raw app\src-tauri\tauri.conf.json | ConvertFrom-Json).version
@@ -40,6 +53,17 @@ try {
     finally { Pop-Location }
     $setup = Join-Path $bundles "ATLAS_${version}_x64-setup.exe"
     if (-not (Test-Path -LiteralPath $setup)) { throw "The installer was not made: $setup" }
+
+    # Stop if the user's folder still appears in a program.
+    $bytes = [Text.Encoding]::GetEncoding(28591)
+    foreach ($program in 'ATLAS.exe', 'atlas-cli.exe') {
+        $content = $bytes.GetString([IO.File]::ReadAllBytes((Join-Path $release $program)))
+        foreach ($private in $env:USERPROFILE, $env:USERPROFILE.Replace('\', '/')) {
+            if ($content.IndexOf($private, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                throw "$program contains $private. It must not be published."
+            }
+        }
+    }
 
     $out = Join-Path $root "releases\v$version"
     $folder = Join-Path $out "ATLAS-$version-portable-x64"
@@ -72,4 +96,7 @@ try {
     Set-Content -LiteralPath (Join-Path $out 'SHA256SUMS.txt') -Encoding ascii -Value $sums
     $sums
 }
-finally { Pop-Location }
+finally {
+    $env:CARGO_ENCODED_RUSTFLAGS = $flagsBefore
+    Pop-Location
+}
