@@ -11,7 +11,22 @@ By **KRNELL**
 
 A Windows app that shows what fills your drives, tidies scattered files into folders you approve, sorts photos and videos into events, and removes clutter without guessing. Free, local and usable with no account or internet connection.
 
-Free and open source under [GPL-3.0](LICENSE).
+Free and open source under [GPL-3.0](LICENSE). Developed by Taqi.
+
+## Download
+
+| | For | Link |
+|---|---|---|
+| **Installer** | Most people. Start menu entry, optional desktop shortcut, clean uninstall. No administrator rights. | [ATLAS-Setup-x64.exe](https://github.com/taqi-ai/ATLAS/releases/latest/download/ATLAS-Setup-x64.exe) |
+| **Portable** | Running from a folder or a USB stick without installing. | [ATLAS-Portable-x64.zip](https://github.com/taqi-ai/ATLAS/releases/latest/download/ATLAS-Portable-x64.zip) |
+
+[All releases and checksums](https://github.com/taqi-ai/ATLAS/releases)
+
+The files are not code-signed. Windows SmartScreen may say the publisher is unknown: choose **More info**, then **Run anyway**. To check a download, compare it with `SHA256SUMS.txt` from the same release:
+
+```powershell
+Get-FileHash .\ATLAS-Setup-x64.exe -Algorithm SHA256
+```
 
 ## What it does
 
@@ -37,12 +52,14 @@ Free and open source under [GPL-3.0](LICENSE).
 ## Requirements
 
 * 64-bit Windows 10 or 11.
-* Microsoft Edge WebView2 Runtime. Windows 11 includes it and most Windows 10 PCs have it. The app says so if it is missing.
+* Microsoft Edge WebView2 Runtime. Windows 11 includes it and most Windows 10 PCs have it. The installer downloads it from Microsoft if it is missing; the portable app tells you.
 * No administrator rights, .NET, Python or Visual C++ redistributable.
 
-## Portable use
+## Installed and portable
 
-Unzip anywhere and run `ATLAS.exe`. The `portable.txt` file beside it keeps all data in a `data` folder next to the program. Delete that file to use `%LOCALAPPDATA%\ATLAS` instead.
+The installer puts the program in `%LOCALAPPDATA%\ATLAS` and keeps your data (settings, change history, previews, downloaded models) in `%LOCALAPPDATA%\app.krnell.atlas`. Uninstalling keeps that data unless you tick the box to delete the application data. Deleting it also removes the history used to undo changes.
+
+For the portable app, unzip anywhere and run `ATLAS.exe`. The `portable.txt` file beside it keeps all data in a `data` folder next to the program. Delete that file to use `%LOCALAPPDATA%\app.krnell.atlas` instead.
 
 ## Optional local AI
 
@@ -55,6 +72,8 @@ Needs Rust (MSVC toolchain), Visual Studio C++ build tools, Node 22 and, for the
 ```powershell
 . .\env.ps1; cd app; npm ci; npx tauri build --no-bundle; cd ..
 ```
+
+To make the installer and the portable zip in `releases\` (the first run downloads the NSIS installer builder):
 
 ```powershell
 . .\env.ps1; .\scripts\package.ps1
@@ -110,17 +129,26 @@ A slower PC or a first scan after restarting will take longer.
 * The interface is in English. Text is not yet separated for translation.
 * The sidebar order, keyboard map and screen-reader behaviour have not had an accessibility audit. The storage map has a list view as its accessible equivalent.
 
+## Credits
+
+ATLAS is built with open-source work from many people, including Rust, Tauri, Svelte, d3-hierarchy, Lucide, SQLite, windows-rs and BLAKE3, with llama.cpp and the Qwen and SmolVLM models for the optional AI, and NSIS for the installer. See [the full credits](CREDITS.md) and [every library's licence](THIRD_PARTY_NOTICES.md).
+
 ## Documentation
 
 * [Architecture and safety model](docs/ARCHITECTURE.md)
 * [Interface design](docs/DESIGN.md)
 * [Connectors](docs/CONNECTORS.md)
+* [Credits](CREDITS.md)
 * [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Licence
 
-Copyright 2026 KRNELL.
+Copyright 2026 Taqi (KRNELL).
 
 ATLAS is free software: you can redistribute it and change it under the terms of the [GNU General Public License, version 3](LICENSE). It comes with no warranty.
 
-The ATLAS and KRNELL names and logos are not licensed for reuse. See the [brand terms](brand/README.md#rights), an additional term under section 7(e) of the licence. Libraries used by ATLAS keep their own licences.
+**If you share ATLAS or build on it, you must keep the credit.** Using it needs no permission and no credit. When you pass it on, changed or not, keep this line in your program's legal or About screen and in its documentation:
+
+> Based on ATLAS by Taqi (KRNELL), https://github.com/taqi-ai/ATLAS
+
+A changed version must be marked as changed and use its own name and logo. The exact terms are in [NOTICE.md](NOTICE.md), added under section 7 of the licence. Libraries used by ATLAS keep their own licences.

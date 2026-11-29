@@ -21,7 +21,7 @@ crates/atlas-cli    command line over the engine (also the optional connector in
 app/             Svelte interface
 app/src-tauri    thin command layer between the interface and the engine
 docs/            design notes, connector contract
-scripts/         fixtures, licence check, portable packaging
+scripts/         fixtures, licence check, installer and portable packaging
 ```
 
 ## Safety model
@@ -40,7 +40,7 @@ The model turns a user's description into an **event specification** (names, dat
 
 ## Data location
 
-If a `data` folder exists next to the executable, or the executable's folder is writable and contains `portable.txt`, everything is stored there. Otherwise it goes to `%LOCALAPPDATA%\ATLAS`. Models live under the same root in `models/`.
+If a `data` folder exists next to the executable, or the executable's folder is writable and contains `portable.txt`, everything is stored there. Otherwise it goes to `%LOCALAPPDATA%\app.krnell.atlas`, apart from the installed program in `%LOCALAPPDATA%\ATLAS`, so the uninstaller can keep or remove it as the user chooses. Models live under the same root in `models/`.
 
 ## Dependency rule
 
